@@ -284,19 +284,22 @@ print $out <<END;
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>$title</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script>
 MathJax = {
+  output: {
+    font: 'mathjax-pagella'
+  },
   tex: {
     inlineMath: [['\$','\$'],['\\\\(','\\\\)']]
   }
 };
 </script>
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6%2CscrollIntoView"></script> 
 <script id="MathJax-script" async 
- src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"> 
+ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg-nofont.js"> 
 </script> 
 <style>
+\@import url('https://fonts.cdnfonts.com/css/tex-gyre-pagella');
 html { scroll-behavior: smooth; }
 span.small {font-size:67%;}
 span.tiny {font-size:50%;}
@@ -307,7 +310,7 @@ h1 {font-size:180%; font-weight:bold;}
 h2 {font-size:120%; font-weight:bold;}
 h3 {font-size:100%; font-weight:bold;}
 body { 
-	font-family: Tex Gyre Pagella, Palatino, URW Palladio L, Palatino Linotype, Palatino LT STD, Book Antiqua, Georgia, serif;
+	font-family: TeXGyrePagella, Tex Gyre Pagella, Palatino, URW Palladio L, Palatino Linotype, Palatino LT STD, Book Antiqua, Georgia, serif;
         line-height: 1.5;
 	font-size: 180%;
 	background-color:#ffffff;
