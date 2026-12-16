@@ -68,17 +68,44 @@ mjx-container { margin:0px !important; }
   #endspacediv { height:6in; }
 }
 #logo { font-size:40%; color:#767676; text-align:right;}
+#center-flash {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 5rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 20px 40px;
+  border-radius: 12px;
+}
 </style>
 </head>
 
 <body>
+<div id="center-flash"></div>
 <div style="display:none">
 \(\newcommand{\R}{\mathbb{R}}
 \)
 </div>
 <script>
+let newlineratio = 90;
+let starttime = Date.now();
+function elapsedtime() {
+  const elapsed = Date.now() - starttime;
+  const totalsecs = Math.floor(elapsed / 1000);
+
+  const minutes = Math.floor(totalsecs / 60);
+  const seconds = totalsecs % 60;
+
+  return { minutes, seconds };
+}
 function doenter() {
-  var rect = $("#endspan")[0].getBoundingClientRect();
+  const rect = $("#endspan")[0].getBoundingClientRect();
 
   if(rect.top <= 0) {
     $elt = $( ".qpcontent:hidden" ).first();
@@ -96,6 +123,14 @@ function doenter() {
     });
   }
 }
+function centerflash(txt) {
+  $("#center-flash")
+    .stop(true, true)
+    .text(txt)
+    .fadeIn(50)
+    .delay(300)
+    .fadeOut(50);
+}
 $( document.body ).keydown(function( event ) {
   if (event.key == "A") {
     $( ".qpcontent:hidden" ).fadeIn( 400 );
@@ -111,14 +146,14 @@ $( document.body ).keydown(function( event ) {
     $elt = $( ".qpcontent:hidden" ).first();
     if ($elt.length == 0) return;
     $elt.fadeIn( 400 );
-    if ($elt[0].getBoundingClientRect().height > window.innerHeight*0.9) {
+    if ($elt[0].getBoundingClientRect().height > window.innerHeight*newlineratio/100) {
       window.scrollTo({
 	   top: $elt[0].getBoundingClientRect().top+window.scrollY,
            behavior: "smooth"
       });
     } else {
       window.scrollTo({
-	   top: $elt[0].getBoundingClientRect().bottom-window.innerHeight*0.9+window.scrollY,
+	   top: $elt[0].getBoundingClientRect().bottom-window.innerHeight*newlineratio/100+window.scrollY,
            behavior: "smooth"
       });
     }
@@ -130,34 +165,70 @@ $( document.body ).keydown(function( event ) {
       if ($elt.length == 0) {
         $("html")[0].scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        if ($elt[0].getBoundingClientRect().height > window.innerHeight*0.9) {
+        if ($elt[0].getBoundingClientRect().height > window.innerHeight*newlineratio/100) {
           window.scrollTo({
 	       top: $elt[0].getBoundingClientRect().top+window.scrollY,
                behavior: "smooth"
           });
         } else {
           window.scrollTo({
-	       top: $elt[0].getBoundingClientRect().bottom-window.innerHeight*0.9+window.scrollY,
+	       top: $elt[0].getBoundingClientRect().bottom-window.innerHeight*newlineratio/100+window.scrollY,
                behavior: "smooth"
           });
 	}
       }
     } );
-  } else if ( event.key == "e") {
+  } else if (event.key == "e") {
     $("#endspan")[0].scrollIntoView({ behavior: "smooth", block: "end" });
+  } else if (event.key == "h") {
+    if (newlineratio == 90) {
+      newlineratio = 80;
+    } else if (newlineratio == 80) {
+      newlineratio = 70;
+    } else {
+      newlineratio = 90;
+    }
+    centerflash(newlineratio);
+  } else if (event.key == "r") {
+    starttime = Date.now();
+    centerflash("0m 0s");
+  } else if (event.key == "t") {
+    const time = elapsedtime();
+    centerflash(`${time.minutes}m ${time.seconds}s`);
   }
 });
 </script>
 <div id=thebody>
 <h1>quickpres</h1>
 <p>
-HTML scrolling presentation for math classes, with syntax mildly inspired by Markdown
+HTML "scrolling" presentation for math classes or lectures
+as an alternative to slides.
 <p>
 Press j, J, n, or Enter to see what comes next (j is best here) ...
 <div class="qpcontent" style="display:none;">
-<h2>How to use</h2>
 <p>
-You saw you press j, J, n, or Enter to see what comes next, but there are some differences in scrolling.
+The idea is to emulate something like a rolling transparency
+from the days of yore.  The presentation runs in a browser (as you have
+noticed), and does need network
+access to function properly (to download some javascript and render
+mathematics).
+</div>
+<div class="qpcontent" style="display:none;">
+<p>
+I made it to teach classes online and do online
+lectures, though I have used it for in-person lectures too.
+</div>
+<div class="qpcontent" style="display:none;">
+<p>
+One writes the presentation in a plain text file in a simple
+format mildly inspired by Markdown, and then runs a perl script
+to convert to an HTML page.
+</div>
+<div class="qpcontent" style="display:none;">
+<h2>How to navigate the presentation</h2>
+<p>
+You already saw that you press j, J, n, or Enter to see what comes next,
+but there are some differences in scrolling.
 <p>
 <ul><li>n or Enter will slowly scroll until it finds something to unhide.   If
   there is something to unhide closer to the middle of the page, it unhides it
@@ -181,7 +252,7 @@ You saw you press j, J, n, or Enter to see what comes next, but there are some d
 </div>
 <div class="qpcontent" style="display:none;">
 <ul><li>J (shift-j) simply unhides the next hidden bit without scrolling.  So you
-  can use this in conjunction with the arrow keys or spacebar to scroll.
+  can use this in conjunction with the arrow keys or space bar to scroll.
 <li>K (shift-k) will hide the last thing without scrolling.
 </ul>
 </div>
@@ -191,7 +262,19 @@ You saw you press j, J, n, or Enter to see what comes next, but there are some d
 </div>
 <div class="qpcontent" style="display:none;">
 <ul><li>A (shift-a) will show all the blocks (the entire presentation) at once.
-<li>B (shift-b) will hide all the blocks (You can also hide them by reloading the page).
+<li>B (shift-b) will hide all the blocks except the first one.
+  You can get the same effect by reloading the page.
+</ul>
+</div>
+<div class="qpcontent" style="display:none;">
+<ul><li>h will change the ratio where new text will scroll to with j.  It defaults
+  to 90% as we noted above (although that can be changed),
+  and this key switches dynamically between 90, 80, and 70 percent.
+</ul>
+</div>
+<div class="qpcontent" style="display:none;">
+<ul><li>t will flash the number of minutes and seconds since the start of the presentation.
+<li>r will reset the start time of the presentation to 0.
 </ul>
 </div>
 <div class="qpcontent" style="display:none;">
@@ -199,9 +282,16 @@ You saw you press j, J, n, or Enter to see what comes next, but there are some d
 <p>
 New paragraphs are entered just by leaving an empty line.
 <p>
-So this is a new paragraph.
-But this line is still in the second paragraph, even though we put a
-linebreak.  Just not an empty line.
+This is a new paragraph.
+This line is still in the second paragraph,
+even though we put a line break.
+The line break
+does
+not
+show
+in the presentation.
+To make a new paragraph, you
+need a full empty line.  This is just like LaTeX.
 </div>
 <div class="qpcontent" style="display:none;">
 <p>
@@ -222,15 +312,15 @@ get around them having a special meaning by adding a space before.
 <div class="qpcontent" style="display:none;">
 <h2>Math</h2>
 <p>
-Math is done with MathJax.  For display math use the double
-dollar signs:
+Math is done with MathJax, so it can be typed as in LaTeX.
+For display math use the double dollar signs:
 $$
 \int_0^1 x^2 \, dx
 $$
 </div>
 <div class="qpcontent" style="display:none;">
 <p class="noskip">
-Or the backslash square bracket notation
+You can also use the backslash square bracket notation
 <p>
 \[
 \sum_{n=1}^\infty \frac{1}{n} .
@@ -242,9 +332,11 @@ We left an empty line for more space.
 </div>
 <div class="qpcontent" style="display:none;">
 <p>
-You don't want to start new lines in an equation with *, _, !, #, (, backslash, as those
+You don't want to start new lines in an equation with *, _, !, #, (, as those
 may have special meaning and this script does not really track if you are in a math
-environment or not.  This is especially true for *.
+environment or not.  Backslash is usually fine, unless it appears in exactly
+one of the ways in which it has a special meaning.
+This is especially true for *.
 You can put an empty space in front and it will work:
 \[
 1
@@ -253,17 +345,17 @@ You can put an empty space in front and it will work:
 </div>
 <div class="qpcontent" style="display:none;">
 <p>
-Or you can do inline math with $x^2$ or \(\sqrt{2}\), that is,
+Or you can do inline math in LaTeX syntax with $x^2$ or \(\sqrt{2}\), that is,
 dollar signs or the backslash round bracket.
 </div>
 <div class="qpcontent" style="display:none;">
 <p>
-Due to the inline math using the dollar sign you need to escape it with
-a slash, \$ (in the presentation you just see a dollar sign),
+Due to the inline math using the dollar sign, you need to escape it with
+a backslash, \$ (in the presentation you just see a dollar sign),
 if you actually want a dollar sign.
-Due to this you'll actually need to enter a backslash as
-two backslashes: \\.  (But see below about two backslashes on
-a separate line)
+Usually backslash just gets printed, although two backslashes outside
+of math usually get printed as one (MathJax does that),
+and it has special meaning as explained above if it is alone on a line.
 </div>
 <div class="qpcontent" style="display:none;">
 <h2>That progressive hidey thingie</h2>
@@ -280,9 +372,10 @@ etc., but we don't want to get too fancy here.
 <h2>Using HTML</h2>
 <p>
 You can really just include html: <tt>foo</tt> or <b>foo</b>.
-But you probably shouldn't get too crazy.  Links, images, etc.
+Links, images, etc.,
 it should all work.
-Though there is a quick way to do centered nice images.
+You probably shouldn't get too crazy for things not to break.
+There is a simple quick way to do centered nice images, see below.
 </div>
 <div class="qpcontent" style="display:none;">
 <h2>Running</h2>
@@ -320,12 +413,14 @@ The other modes are for actually presenting on screen somewhere.
 <div class="qpcontent" style="display:none;">
 <p>
 The option -h will make the new line uncovered with j and covered with k
-appear at 80% instead of 90%.
+appear at 80% instead of 90%.  It can also be changed dynamically with
+the h key.
 </div>
 <div class="qpcontent" style="display:none;">
 <p>
 The option -H will make the new line uncovered with j and covered with k
-appear at 70% instead of 90%.
+appear at 70% instead of 90%.  Again, it can be changed with the h key
+during a presentation.
 </div>
 <div class="qpcontent" style="display:none;">
 <h2>Headers</h2>

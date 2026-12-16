@@ -1,13 +1,31 @@
 # quickpres
 
-HTML scrolling presentation for math classes, with syntax mildly inspired by Markdown
+HTML "scrolling" presentation for math classes or lectures
+as an alternative to slides.
 
 Press j, J, n, or Enter to see what comes next (j is best here) ...
 
 >>>
-## How to use
+The idea is to emulate something like a rolling transparency
+from the days of yore.  The presentation runs in a browser (as you have
+noticed), and does need network
+access to function properly (to download some javascript and render
+mathematics).
 
-You saw you press j, J, n, or Enter to see what comes next, but there are some differences in scrolling.
+>>>
+I made it to teach classes online and do online
+lectures, though I have used it for in-person lectures too.
+
+>>>
+One writes the presentation in a plain text file in a simple
+format mildly inspired by Markdown, and then runs a perl script
+to convert to an HTML page.
+
+>>>
+## How to navigate the presentation
+
+You already saw that you press j, J, n, or Enter to see what comes next,
+but there are some differences in scrolling.
 
 * n or Enter will slowly scroll until it finds something to unhide.   If
   there is something to unhide closer to the middle of the page, it unhides it
@@ -25,22 +43,37 @@ You saw you press j, J, n, or Enter to see what comes next, but there are some d
   same way that j scrolls.
 >>>
 * J (shift-j) simply unhides the next hidden bit without scrolling.  So you
-  can use this in conjunction with the arrow keys or spacebar to scroll.
+  can use this in conjunction with the arrow keys or space bar to scroll.
 * K (shift-k) will hide the last thing without scrolling.
 >>>
 * e will scroll to the end (the End key scrolls a bit too far).
 >>>
 * A (shift-a) will show all the blocks (the entire presentation) at once.
-* B (shift-b) will hide all the blocks (You can also hide them by reloading the page).
+* B (shift-b) will hide all the blocks except the first one.
+  You can get the same effect by reloading the page.
+>>>
+* h will change the ratio where new text will scroll to with j.  It defaults
+  to 90% as we noted above (although that can be changed),
+  and this key switches dynamically between 90, 80, and 70 percent.
+>>>
+* t will flash the number of minutes and seconds since the start of the presentation.
+* r will reset the start time of the presentation to 0.
 
 >>>
 ## Syntax
 
 New paragraphs are entered just by leaving an empty line.
 
-So this is a new paragraph.
-But this line is still in the second paragraph, even though we put a
-linebreak.  Just not an empty line.
+This is a new paragraph.
+This line is still in the second paragraph,
+even though we put a line break.
+The line break
+does
+not
+show
+in the presentation.
+To make a new paragraph, you 
+need a full empty line.  This is just like LaTeX.
 
 >>>
 This is a new paragraph so there is some empty space.
@@ -59,13 +92,13 @@ get around them having a special meaning by adding a space before.
 >>>
 ## Math
 
-Math is done with MathJax.  For display math use the double
-dollar signs:
+Math is done with MathJax, so it can be typed as in LaTeX.
+For display math use the double dollar signs:
 $$
 \int_0^1 x^2 \, dx
 $$
 >>>
-Or the backslash square bracket notation
+You can also use the backslash square bracket notation
 
 \[
 \sum_{n=1}^\infty \frac{1}{n} .
@@ -75,9 +108,11 @@ Or the backslash square bracket notation
 We left an empty line for more space.
 
 >>>
-You don't want to start new lines in an equation with *, _, !, #, (, backslash, as those
+You don't want to start new lines in an equation with *, _, !, #, (, as those
 may have special meaning and this script does not really track if you are in a math
-environment or not.  This is especially true for *.
+environment or not.  Backslash is usually fine, unless it appears in exactly
+one of the ways in which it has a special meaning.
+This is especially true for *.
 You can put an empty space in front and it will work:
 \[
 1
@@ -85,16 +120,16 @@ You can put an empty space in front and it will work:
 \]
 
 >>>
-Or you can do inline math with $x^2$ or \(\sqrt{2}\), that is,
+Or you can do inline math in LaTeX syntax with $x^2$ or \(\sqrt{2}\), that is,
 dollar signs or the backslash round bracket.
 
 >>>
-Due to the inline math using the dollar sign you need to escape it with
-a slash, \$ (in the presentation you just see a dollar sign),
+Due to the inline math using the dollar sign, you need to escape it with
+a backslash, \$ (in the presentation you just see a dollar sign),
 if you actually want a dollar sign.
-Due to this you'll actually need to enter a backslash as
-two backslashes: \\.  (But see below about two backslashes on
-a separate line)
+Usually backslash just gets printed, although two backslashes outside
+of math usually get printed as one (MathJax does that),
+and it has special meaning as explained above if it is alone on a line.
 
 >>>
 ## That progressive hidey thingie
@@ -111,9 +146,10 @@ etc., but we don't want to get too fancy here.
 ## Using HTML
 
 You can really just include html: <tt>foo</tt> or <b>foo</b>.
-But you probably shouldn't get too crazy.  Links, images, etc.
+Links, images, etc.,
 it should all work.
-Though there is a quick way to do centered nice images.
+You probably shouldn't get too crazy for things not to break.
+There is a simple quick way to do centered nice images, see below.
 
 >>>
 ## Running
@@ -146,11 +182,13 @@ The other modes are for actually presenting on screen somewhere.
 
 >>>
 The option -h will make the new line uncovered with j and covered with k
-appear at 80% instead of 90%.
+appear at 80% instead of 90%.  It can also be changed dynamically with
+the h key.
 
 >>>
 The option -H will make the new line uncovered with j and covered with k
-appear at 70% instead of 90%.
+appear at 70% instead of 90%.  Again, it can be changed with the h key
+during a presentation.
 
 >>>
 ## Headers

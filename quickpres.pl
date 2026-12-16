@@ -3,7 +3,7 @@
 my ($opt, $infile, $outfile) = @ARGV;
 my $allatonce = 0;
 my $iniallatonce = 0;
-my $newlineratio = 0.9;
+my $newlineratio = 90;
 my $draftmode = 0;
 
 my $macros = "";
@@ -16,9 +16,9 @@ if (defined $opt) {
 		$iniallatonce = 1;
 		$allatonce = 0;
 	} elsif ($opt =~ m/^-h/) {
-		$newlineratio = 0.8;
+		$newlineratio = 80;
 	} elsif ($opt =~ m/^-H/) {
-		$newlineratio = 0.7;
+		$newlineratio = 70;
 	} elsif ($opt =~ m/^--help/) {
 		print "quickpres.pl <option> <in> <out>\n";
 		print "one option, could be\n";
@@ -53,7 +53,7 @@ print "reading: $infile    writing: $outfile\n";
 if ($allatonce) { print "  all at once,"; }
 if ($iniallatonce) { print "  initially all at once,"; }
 
-print "  new line ratio: $newlineratio\n";
+print "  default new line ratio: $newlineratio percent\n";
 
 open(my $in,'<', $infile) or die $!; 
 open(my $out, '>', $outfile) or die $!; 
@@ -114,11 +114,11 @@ while($line = <$in>)
 				$iniallatonce = 1;
 				$allatonce = 0;
 			} elsif ($i eq "-h") {
-				print "Found -h, setting newlineratio to 0.8\n";
-				$newlineratio = 0.8;
+				print "Found -h, setting default new line ratio to 80%\n";
+				$newlineratio = 80;
 			} elsif ($i eq "-H") {
-				print "Found -H, setting newlineratio to 0.7\n";
-				$newlineratio = 0.7;
+				print "Found -H, setting default new line ratio to 70%\n";
+				$newlineratio = 70;
 			} else {
 				print "Unknown option $i, ignoring\n";
 			}
@@ -158,51 +158,51 @@ while($line = <$in>)
 		$inbullet = 1;
 		$dopar = 0;
 		$skippar = 0;
-	} elsif ($line =~ m/^[(](http.*)[)]$/) {
+	} elsif ($line =~ m/^[(](http.*)[)]\s*$/) {
 		if ($dopar == 1) {
 			newpar();
 		}
 		$outstr .= "<a href=\"$1\">$1</a>\n";
 		$dopar = 0;
 		$skippar = 0;
-	} elsif ($line =~ m/^\[([^]]*)\][(](http.*)[)]$/) {
+	} elsif ($line =~ m/^\[([^]]*)\][(](http.*)[)]\s*$/) {
 		if ($dopar == 1) {
 			newpar();
 		}
 		$outstr .= "<a href=\"$2\">$1</a>\n";
 		$dopar = 0;
 		$skippar = 0;
-	} elsif ($line =~ m/^!!![(](.*)[)]$/) {
+	} elsif ($line =~ m/^!!![(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"chhimage\" src=\"$1\">\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^!!!\[([^]]*)\][(](.*)[)]$/) {
+	} elsif ($line =~ m/^!!!\[([^]]*)\][(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"chhimage\" src=\"$2\" alt=\"$1\">\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^!![(](.*)[)]$/) {
+	} elsif ($line =~ m/^!![(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"chimage\" src=\"$1\">\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^!!\[([^]]*)\][(](.*)[)]$/) {
+	} elsif ($line =~ m/^!!\[([^]]*)\][(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"chimage\" src=\"$2\" alt=\"$1\">\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^![(](.*)[)]$/) {
+	} elsif ($line =~ m/^![(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"cimage\" src=\"$1\">\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^!\[([^]]*)\][(](.*)[)]$/) {
+	} elsif ($line =~ m/^!\[([^]]*)\][(](.*)[)]\s*$/) {
 		closebullet();
 		newpar();
 		$outstr .= "<img class=\"cimage\" src=\"$2\" alt=\"$1\">\n";
@@ -218,25 +218,25 @@ while($line = <$in>)
 		$outstr .= "$1\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^\\$/) {
+	} elsif ($line =~ m/^\\\s*$/) {
 		closebullet();
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^$/) {
+	} elsif ($line =~ m/^\s*$/) {
 		closebullet();
 		$dopar = 1;
 		$skippar = 1;
-	} elsif ($line =~ m/^---$/) {
+	} elsif ($line =~ m/^---\s*$/) {
 		closebullet();
 		$outstr .= "<hr>\n";
 		$dopar = 1;
 		$skippar = 1;
-	} elsif ($line =~ m/^___$/) {
+	} elsif ($line =~ m/^___\s*$/) {
 		closebullet();
 		$outstr .= "<div style=\"height:2in;\"></div>\n";
 		$dopar = 1;
 		$skippar = 0;
-	} elsif ($line =~ m/^>>>$/) {
+	} elsif ($line =~ m/^>>>\s*$/) {
 		closebullet();
 		if ($indiv == 1) { 
 			$outstr .= "</div>\n";
@@ -287,7 +287,15 @@ print $out <<END;
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>$title</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+END
+
+if ($allatonce == 0) {
+	print $out <<END;
 <script src="https://cdn.jsdelivr.net/npm/jquery\@4.1.0/dist/jquery.min.js"></script>
+END
+}
+
+print $out <<END;
 <script>
 MathJax = {
   output: {
@@ -351,10 +359,26 @@ mjx-container { margin:0px !important; }
   #endspacediv { height:6in; }
 }
 #logo { font-size:40%; color:#767676; text-align:right;}
+#center-flash {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 5rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 20px 40px;
+  border-radius: 12px;
+}
 </style>
 </head>
 
 <body>
+<div id="center-flash"></div>
 END
 
 if ($macros ne "") {
@@ -378,8 +402,19 @@ END
 if ($allatonce == 0) {
 print $out <<END;
 <script>
+let newlineratio = $newlineratio;
+let starttime = Date.now();
+function elapsedtime() {
+  const elapsed = Date.now() - starttime;
+  const totalsecs = Math.floor(elapsed / 1000);
+
+  const minutes = Math.floor(totalsecs / 60);
+  const seconds = totalsecs % 60;
+
+  return { minutes, seconds };
+}
 function doenter() {
-  var rect = \$("#endspan")[0].getBoundingClientRect();
+  const rect = \$("#endspan")[0].getBoundingClientRect();
 
   if(rect.top <= 0) {
     \$elt = \$( ".qpcontent:hidden" ).first();
@@ -397,6 +432,14 @@ function doenter() {
     });
   }
 }
+function centerflash(txt) {
+  \$("#center-flash")
+    .stop(true, true)
+    .text(txt)
+    .fadeIn(50)
+    .delay(300)
+    .fadeOut(50);
+}
 \$( document.body ).keydown(function( event ) {
   if (event.key == "A") {
     \$( ".qpcontent:hidden" ).fadeIn( 400 );
@@ -412,14 +455,14 @@ function doenter() {
     \$elt = \$( ".qpcontent:hidden" ).first();
     if (\$elt.length == 0) return;
     \$elt.fadeIn( 400 );
-    if (\$elt[0].getBoundingClientRect().height > window.innerHeight*$newlineratio) {
+    if (\$elt[0].getBoundingClientRect().height > window.innerHeight*newlineratio/100) {
       window.scrollTo({
 	   top: \$elt[0].getBoundingClientRect().top+window.scrollY,
            behavior: "smooth"
       });
     } else {
       window.scrollTo({
-	   top: \$elt[0].getBoundingClientRect().bottom-window.innerHeight*$newlineratio+window.scrollY,
+	   top: \$elt[0].getBoundingClientRect().bottom-window.innerHeight*newlineratio/100+window.scrollY,
            behavior: "smooth"
       });
     }
@@ -431,21 +474,36 @@ function doenter() {
       if (\$elt.length == 0) {
         \$("html")[0].scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        if (\$elt[0].getBoundingClientRect().height > window.innerHeight*$newlineratio) {
+        if (\$elt[0].getBoundingClientRect().height > window.innerHeight*newlineratio/100) {
           window.scrollTo({
 	       top: \$elt[0].getBoundingClientRect().top+window.scrollY,
                behavior: "smooth"
           });
         } else {
           window.scrollTo({
-	       top: \$elt[0].getBoundingClientRect().bottom-window.innerHeight*$newlineratio+window.scrollY,
+	       top: \$elt[0].getBoundingClientRect().bottom-window.innerHeight*newlineratio/100+window.scrollY,
                behavior: "smooth"
           });
 	}
       }
     } );
-  } else if ( event.key == "e") {
+  } else if (event.key == "e") {
     \$("#endspan")[0].scrollIntoView({ behavior: "smooth", block: "end" });
+  } else if (event.key == "h") {
+    if (newlineratio == 90) {
+      newlineratio = 80;
+    } else if (newlineratio == 80) {
+      newlineratio = 70;
+    } else {
+      newlineratio = 90;
+    }
+    centerflash(newlineratio);
+  } else if (event.key == "r") {
+    starttime = Date.now();
+    centerflash("0m 0s");
+  } else if (event.key == "t") {
+    const time = elapsedtime();
+    centerflash(`\${time.minutes}m \${time.seconds}s`);
   }
 });
 </script>
