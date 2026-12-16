@@ -99,10 +99,12 @@ a separate line)
 >>>
 ## That progressive hidey thingie
 
-If you want to hide the next chuck, put a >>> on a separate line.
-Probably want to add an empty line, but really it is a new html division,
+If you want to hide the next chunk, put a >>> on a separate line.
+You probably want to add an empty line, but really it is a new html division,
 so it will always include a new paragraph.
-So >>> cannot really split up paragraphs or displayed math.  If you want to do that you have to just do separate displayed math.  So you can't split aligned,
+So >>> cannot really split up paragraphs or displayed math.
+If you want to do that you have to just do separate displayed math.
+So you can't split aligned,
 etc., but we don't want to get too fancy here.
 
 >>>

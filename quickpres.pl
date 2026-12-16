@@ -287,7 +287,7 @@ print $out <<END;
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>$title</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery\@4.1.0/dist/jquery.min.js"></script>
 <script>
 MathJax = {
   output: {
@@ -299,7 +299,7 @@ MathJax = {
 };
 </script>
 <script id="MathJax-script" async 
- src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg-nofont.js"> 
+ src="https://cdn.jsdelivr.net/npm/mathjax\@4/tex-svg-nofont.js"> 
 </script> 
 <style>
 \@import url('https://fonts.cdnfonts.com/css/tex-gyre-pagella');
@@ -383,6 +383,7 @@ function doenter() {
 
   if(rect.top <= 0) {
     \$elt = \$( ".qpcontent:hidden" ).first();
+    if (\$elt.length == 0) return;
     \$elt.fadeIn( 400 );
     \$elt[0].scrollIntoView({ behavior: "smooth", block: "start" });
   } else if(rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8) {
@@ -409,6 +410,7 @@ function doenter() {
     \$( ".qpcontent:visible" ).last().fadeOut( 200 );
   } else if (event.key == "j") {
     \$elt = \$( ".qpcontent:hidden" ).first();
+    if (\$elt.length == 0) return;
     \$elt.fadeIn( 400 );
     if (\$elt[0].getBoundingClientRect().height > window.innerHeight*$newlineratio) {
       window.scrollTo({
