@@ -139,6 +139,8 @@ Adding -a, that is <tt>./quickpres.pl -a in.prs out.html</tt> or
 <tt>./quickpres.pl -a</tt> will just show all the
 blocks all at once and also not include the javascript to show/hide them
 or any of the keyboard navigation.
+This would be the preferred accessible version to post online somewhere.
+The other modes are for actually presenting on screen somewhere.
 
 >>>
 The option -h will make the new line uncovered with j and covered with k

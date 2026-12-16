@@ -147,11 +147,14 @@ while($line = <$in>)
 		$dopar = 1;
 		$skippar = 1;
 	} elsif ($line =~ s/^[*]\s+//) {
-		closebullet();
 		if ($skippar == 1) {
+			closebullet();
 			$outstr .= "<p>\n";
 		}
-		$outstr .= "<ul><li>$line\n";
+		if ($inbullet == 0) {
+			$outstr .= "<ul>";
+		}
+		$outstr .= "<li>$line\n";
 		$inbullet = 1;
 		$dopar = 0;
 		$skippar = 0;
@@ -347,7 +350,7 @@ mjx-container { margin:0px !important; }
 \@media screen {
   #endspacediv { height:6in; }
 }
-#logo { font-size:40%; color:gray; text-align:right;}
+#logo { font-size:40%; color:#767676; text-align:right;}
 </style>
 </head>
 
