@@ -3,7 +3,9 @@
 HTML scrolling presentation for math classes with LaTeX syntax for math (using
 MathJax).  The advantage of a scrolling presentation over slides is that you
 unhide stuff slowly and it more mimics a board.  You can "zoom out" to see more
-of the "board" so that past things don't just disappear into oblivioun.
+of the "board" or scroll back so that past things don't just disappear into
+oblivioun.  No more "this definition at the end of the slide just disappeared"
+when the new slide gets shown.
 
 Simple syntax converted into HTML that is displayed with a web browser.  The
 syntax is explained in the sample presentation pres.prs.  You should run
@@ -11,8 +13,9 @@ syntax is explained in the sample presentation pres.prs.  You should run
 in a browser.  To see the syntax, just view the
 [pres.prs](https://github.com/jirilebl/quickpres/blob/master/pres.prs)
 file in a text editor.
-Internet access is required to run the presentation however if MathJax is used,
-you'd have to edit the file to use a local installation.
+Internet access is required to run the presentation due to MathJax
+and JQuery, you could try editing the file to use a local installation,
+but that seems quite difficult.
 
 For a demo output see the
 [pres.html](https://jirilebl.github.io/quickpres/pres.html) file.
